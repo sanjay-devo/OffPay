@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+   OffPay privacy rule: transaction history and payment-operation state
+   must never leave the device. android:allowBackup stays enabled so the
+   user's non-sensitive preferences (theme, selected bank id) survive a
+   reinstall, but the database and payment SharedPreferences are excluded
+   from Android Auto Backup.
+-->
+<full-backup-content>
+    <exclude domain="sharedpref" path="payment_operation.xml" />
+    <exclude domain="sharedpref" path="offpay_transactions.xml" />
+    <exclude domain="sharedpref" path="OffPayPrefs.xml" />
+</full-backup-content>
