@@ -148,7 +148,7 @@ private fun openHomeContactPayment(context: Context, state: MainScreenState) {
     when {
         !state.isUpi123Ready -> context.startActivity(Intent(context, TestConfigurationActivity::class.java))
         !PermissionManager.canDrawOverlays(context) -> state.showOverlayPermissionDialog = true
-        else -> state.showPayContact = true
+        else -> context.startActivity(Intent(context, com.offpay.icc.ui.activities.PayToMobileActivity::class.java))
     }
 }
 

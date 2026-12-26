@@ -59,6 +59,20 @@
             </intent-filter>
         </activity>
 
+        <!-- Dedicated payment pages -->
+        <activity
+            android:name=".ui.activities.PayToMobileActivity"
+            android:exported="false"
+            android:theme="@style/Theme.OffPay"
+            android:windowSoftInputMode="adjustResize"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.activities.PayToBankActivity"
+            android:exported="false"
+            android:theme="@style/Theme.OffPay"
+            android:windowSoftInputMode="adjustResize"
+            android:screenOrientation="portrait" />
+
         <!-- Onboarding permissions step -->
         <activity
             android:name=".PermissionsActivity"

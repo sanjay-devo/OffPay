@@ -97,6 +97,9 @@ class MainActivity : ComponentActivity() {
     companion object {
         /** Set by the History page's QR Pay button to open the scanner on arrival. */
         const val EXTRA_START_SCAN = "com.offpay.icc.extra.START_SCAN"
+        const val EXTRA_PAY_PHONE = "com.offpay.icc.extra.PAY_PHONE"
+        const val EXTRA_PAY_AMOUNT = "com.offpay.icc.extra.PAY_AMOUNT"
+        const val EXTRA_PAY_NAME = "com.offpay.icc.extra.PAY_NAME"
         private const val TAG = "OffPay"
     }
 
@@ -277,6 +280,18 @@ class MainActivity : ComponentActivity() {
             intent.removeExtra(EXTRA_START_SCAN)
             helper.startQRScanning()
         }
+        consumePayToMobile(intent)
+    }
+
+    /** The To Mobile page hands its payment back here, where the UPI 123PAY call flow lives. */
+    private fun consumePayToMobile(intent: Intent) {
+        val phone = intent.getStringExtra(EXTRA_PAY_PHONE) ?: return
+        val amount = intent.getStringExtra(EXTRA_PAY_AMOUNT) ?: return
+        val name = intent.getStringExtra(EXTRA_PAY_NAME)
+        intent.removeExtra(EXTRA_PAY_PHONE)
+        intent.removeExtra(EXTRA_PAY_AMOUNT)
+        intent.removeExtra(EXTRA_PAY_NAME)
+        if (::helper.isInitialized) helper.initiateTransfer(phone, amount, name)
     }
 
     override fun onResume() {

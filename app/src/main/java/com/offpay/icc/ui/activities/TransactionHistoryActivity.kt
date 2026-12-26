@@ -196,80 +196,30 @@ fun TransactionHistoryScreen(
                     .navigationBarsPadding()
                     .padding(bottom = 118.dp)
             ) {
-                Spacer(modifier = Modifier.height(8.dp))
-
-                // ═══ COMPACT HEADER ═══
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 8.dp)
-                        .clip(RoundedCornerShape(20.dp))
-                        .background(
-                            brush = Brush.verticalGradient(
-                                colors = listOf(
-                                    accent.headerGradientStart,
-                                    accent.headerGradientEnd
-                                )
-                            )
-                        )
-                        .padding(horizontal = 16.dp, vertical = 16.dp)
+                // Clean pinned header, same as Settings; the list scrolls beneath it.
+                com.offpay.icc.ui.components.OffPayPageHeader(
+                    title = stringResource(R.string.history_title),
+                    onBack = onBackClick,
+                    backDescription = stringResource(R.string.history_back)
                 ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically
+                    IconButton(
+                        onClick = {
+                            if (showSearchBar) {
+                                searchQuery = ""
+                                focusManager.clearFocus()
+                            }
+                            showSearchBar = !showSearchBar
+                        },
+                        modifier = Modifier.size(48.dp).testTag("history-search-toggle")
                     ) {
-                        IconButton(onClick = onBackClick, modifier = Modifier.size(48.dp)) {
-                            Box(
-                                Modifier.size(36.dp).clip(CircleShape)
-                                    .background(OffPayInk.copy(alpha = 0.22f)),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.ArrowBack,
-                                    contentDescription = stringResource(R.string.history_back),
-                                    tint = OffPayInk,
-                                    modifier = Modifier.size(20.dp)
-                                )
-                            }
-                        }
-
-                        Spacer(modifier = Modifier.width(12.dp))
-
-                        Text(
-                            text = stringResource(R.string.history_title),
-                            fontSize = 20.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = OffPayInk,
-                            letterSpacing = 0.3.sp,
-                            modifier = Modifier.weight(1f)
+                        Icon(
+                            imageVector = if (showSearchBar) Icons.Default.Close else Icons.Default.Search,
+                            contentDescription = stringResource(
+                                if (showSearchBar) R.string.history_close_search else R.string.history_search
+                            ),
+                            tint = OffPayInk,
+                            modifier = Modifier.size(24.dp)
                         )
-
-                        IconButton(
-                            onClick = {
-                                if (showSearchBar) {
-                                    searchQuery = ""
-                                    focusManager.clearFocus()
-                                }
-                                showSearchBar = !showSearchBar
-                            },
-                            modifier = Modifier.size(48.dp).testTag("history-search-toggle")
-                        ) {
-                            Box(
-                                Modifier.size(36.dp).clip(CircleShape).background(
-                                    OffPayInk.copy(alpha = if (showSearchBar) 0.35f else 0.22f)
-                                ),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Icon(
-                                    imageVector = if (showSearchBar) Icons.Default.Close else Icons.Default.Search,
-                                    contentDescription = stringResource(
-                                        if (showSearchBar) R.string.history_close_search else R.string.history_search
-                                    ),
-                                    tint = OffPayInk,
-                                    modifier = Modifier.size(20.dp)
-                                )
-                            }
-                        }
                     }
                 }
 

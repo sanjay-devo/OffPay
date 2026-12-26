@@ -147,7 +147,13 @@ fun HomeQuickActions(
                 locked = !isUssdReady,
                 tag = "quick-bank",
                 modifier = mod,
-                onClick = { ussd(UssdShortcuts.TO_BANK_ACCOUNT) }
+                onClick = {
+                    if (isUssdReady) {
+                        context.startActivity(Intent(context, com.offpay.icc.ui.activities.PayToBankActivity::class.java))
+                    } else {
+                        context.startActivity(Intent(context, TestConfigurationActivity::class.java))
+                    }
+                }
             )
             QuickAction(
                 label = stringResource(R.string.quick_balance),

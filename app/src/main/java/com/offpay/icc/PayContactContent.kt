@@ -99,7 +99,7 @@ internal class PayContactState(
 }
 
 @Composable
-private fun rememberPayContactState(): PayContactState {
+internal fun rememberPayContactState(): PayContactState {
     val phone = rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
     val amount = rememberSaveable { mutableStateOf("") }
     val recipient = rememberSaveable { mutableStateOf<String?>(null) }
@@ -142,7 +142,7 @@ internal fun PayContactContent(onDismiss: () -> Unit, onConfirm: (String, String
 }
 
 @Composable
-private fun PayContactFields(state: PayContactState, chooseContact: () -> Unit) {
+internal fun PayContactFields(state: PayContactState, chooseContact: () -> Unit) {
     val context = LocalContext.current
     Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         state.selectedContactName?.let { ContactRecipient(it) }
@@ -245,7 +245,7 @@ private fun ContactAmountField(state: PayContactState) {
 }
 
 @Composable
-private fun ContactPickerFlow(state: PayContactState): () -> Unit {
+internal fun ContactPickerFlow(state: PayContactState): () -> Unit {
     val context = LocalContext.current
     val activity = remember(context) { context.findComponentActivity() }
     val permissions = remember(activity) { activity?.let { PermissionManager(it) } }
