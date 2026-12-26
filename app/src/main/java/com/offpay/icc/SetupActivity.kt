@@ -278,6 +278,7 @@ private fun SetupSelectionRow(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun BankSelectionRow(
     field: SetupField,
