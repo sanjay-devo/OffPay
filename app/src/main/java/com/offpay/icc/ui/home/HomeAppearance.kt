@@ -10,7 +10,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 
-/** Home layout preference and shared app-wide colour preference. */
+/** Home layout and colour. The Appearance setting was removed, so reads always return [HomeAppearance.FIXED]. */
 data class HomeAppearance(
     val classic: Boolean = false,
     val monochrome: Boolean = !classic
@@ -22,14 +22,11 @@ data class HomeAppearance(
             .remove("home_blood_red").apply()
     }
     companion object {
-        fun read(context: Context): HomeAppearance {
-            val prefs = context.getSharedPreferences("OffPayPrefs", Context.MODE_PRIVATE)
-            val classic = prefs.getBoolean("home_classic", false)
-            return HomeAppearance(
-                classic = classic,
-                monochrome = prefs.getBoolean("home_monochrome", !classic)
-            )
-        }
+        /** The only home look OffPay ships: classic layout with the OffPay palette. */
+        val FIXED = HomeAppearance(classic = true, monochrome = false)
+
+        @Suppress("UNUSED_PARAMETER")
+        fun read(context: Context): HomeAppearance = FIXED
     }
 }
 

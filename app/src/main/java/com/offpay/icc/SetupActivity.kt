@@ -61,8 +61,9 @@ class SetupActivity : ComponentActivity() {
                 }
 
                 override fun navigateToTestConfiguration() {
+                    // Permissions get their own step before the carrier checks.
                     startActivity(
-                        Intent(this@SetupActivity, TestConfigurationActivity::class.java),
+                        Intent(this@SetupActivity, PermissionsActivity::class.java),
                         setupTransitionOptions(this@SetupActivity)
                     )
                     finish()
@@ -118,42 +119,27 @@ fun SetupScreen(setupHelper: SetupHelper) {
         selectedSecondarySim,
         disclaimerAccepted
     )
-    SetupAutoAdvance(
-        state = SetupAdvanceState(
-            selection,
-            setupSelectionComplete(selection, setupHelper),
-            canAdvance,
-            hasAdvanced,
-            editingSections.isNotEmpty()
-        ),
-        readCurrent = {
-            val current = SetupHelper.SetupData(
-                selectedBank,
-                selectedPrimarySim,
-                isDualSimEnabled,
-                selectedSecondarySim,
-                disclaimerAccepted
-            )
-            SetupAdvanceState(
-                current,
-                setupSelectionComplete(current, setupHelper),
-                canAdvance,
-                hasAdvanced,
-                editingSections.isNotEmpty()
-            )
-        },
-        onAdvance = {
-            hasAdvanced = true
-            setupHelper.completeSetup(it)
-        }
-    )
+    val readyToContinue = setupSelectionComplete(selection, setupHelper)
 
     CompositionLocalProvider(
         LocalSetupEditing provides { section, editing ->
             editingSections = if (editing) editingSections + section else editingSections - section
         }
     ) {
-        OnboardingPage(viewportTag = "setup-content", stackTag = "setup-stack") {
+        OnboardingPage(
+            viewportTag = "setup-content",
+            stackTag = "setup-stack",
+            bottomBar = {
+                OnboardingNextButton(
+                    text = stringResource(R.string.onboarding_next),
+                    enabled = readyToContinue && !hasAdvanced,
+                    tag = "setup-next"
+                ) {
+                    hasAdvanced = setupHelper.validateForm(selection).isValid
+                    setupHelper.completeSetup(selection)
+                }
+            }
+        ) {
             SetupHeading()
             Spacer(Modifier.height(28.dp))
             Column(

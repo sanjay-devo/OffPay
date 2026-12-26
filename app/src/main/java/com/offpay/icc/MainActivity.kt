@@ -95,6 +95,8 @@ import java.util.Locale
 
 class MainActivity : ComponentActivity() {
     companion object {
+        /** Set by the History page's QR Pay button to open the scanner on arrival. */
+        const val EXTRA_START_SCAN = "com.offpay.icc.extra.START_SCAN"
         private const val TAG = "OffPay"
     }
 
@@ -266,6 +268,15 @@ class MainActivity : ComponentActivity() {
     override fun onPause() {
         super.onPause()
         if (::helper.isInitialized) helper.onPause()
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        if (intent.getBooleanExtra(EXTRA_START_SCAN, false) && ::helper.isInitialized) {
+            intent.removeExtra(EXTRA_START_SCAN)
+            helper.startQRScanning()
+        }
     }
 
     override fun onResume() {

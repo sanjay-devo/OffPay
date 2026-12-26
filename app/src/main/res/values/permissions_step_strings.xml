@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="onboarding_next">Next</string>
+    <string name="permissions_title">Permissions</string>
+    <string name="permissions_subtitle">OffPay needs a few permissions to dial *99# and 123PAY and to confirm your payments. Allow each one below.</string>
+    <string name="permissions_required">Required</string>
+    <string name="permissions_optional">Optional</string>
+    <string name="permissions_allow">Allow</string>
+    <string name="permissions_open_settings">Settings</string>
+    <string name="permissions_granted">Allowed</string>
+    <string name="permissions_phone_title">Phone calls</string>
+    <string name="permissions_phone_body">Dials *99# and 123PAY calls for you.</string>
+    <string name="permissions_overlay_title">Display over other apps</string>
+    <string name="permissions_overlay_body">Shows payment progress on top of the call screen.</string>
+    <string name="permissions_camera_title">Camera</string>
+    <string name="permissions_camera_body">Scans UPI QR codes.</string>
+    <string name="permissions_sms_title">SMS</string>
+    <string name="permissions_sms_body">Reads your bank\'s SMS to confirm whether a payment went through.</string>
+    <string name="permissions_contacts_title">Contacts</string>
+    <string name="permissions_contacts_body">Lets you pick a contact to pay.</string>
+    <string name="permissions_notifications_title">Notifications</string>
+    <string name="permissions_notifications_body">Tells you the payment result.</string>
+    <string name="permissions_required_hint">Allow the required permissions to continue.</string>
+    <string name="config_next_hint">Check both payment methods to continue.</string>
+    <string name="nav_home">HOME</string>
+    <string name="nav_qr_pay">QR PAY</string>
+    <string name="nav_history">HISTORY</string>
+</resources>

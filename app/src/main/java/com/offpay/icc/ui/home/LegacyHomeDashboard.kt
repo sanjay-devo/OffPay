@@ -68,7 +68,7 @@ import com.offpay.icc.ui.theme.LocalOffPayAccentTheme
 /** The pre-existing OG Blue home, preserved separately from the new Web presentation. */
 @Composable
 // A declarative screen retains the approved legacy layout and callback API.
-@Suppress("LongMethod", "LongParameterList")
+@Suppress("LongMethod", "LongParameterList", "UNUSED_PARAMETER")
 fun LegacyHomeDashboard(
     selectedBankName: String,
     recentPayments: List<PaymentDetails>,
@@ -91,7 +91,6 @@ fun LegacyHomeDashboard(
                 .align(Alignment.Center)
                 .background(OffPayCanvas)
                 .statusBarsPadding()
-                .navigationBarsPadding()
                 .verticalScroll(rememberScrollState())
         ) {
             Spacer(modifier = Modifier.height(24.dp))
@@ -243,184 +242,16 @@ fun LegacyHomeDashboard(
 
             Spacer(modifier = Modifier.height(20.dp))
 
-            // Recent Transactions
-            Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp)
-                    .heightIn(min = 392.dp),
-                shape = RoundedCornerShape(20.dp),
-                colors = CardDefaults.cardColors(containerColor = OffPaySurfaceDim),
-                elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
-            ) {
-                Column(modifier = Modifier.padding(20.dp)) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Row(modifier = Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
-                            Box(
-                                modifier = Modifier
-                                    .size(40.dp)
-                                    .background(OffPaySurfaceDim, CircleShape),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.History,
-                                    contentDescription = "History",
-                                    modifier = Modifier.size(20.dp),
-                                    tint = LocalOffPayAccentTheme.current.primary
-                                )
-                            }
-                            Spacer(modifier = Modifier.width(12.dp))
-                            Column {
-                                Text(
-                                    text = "Recent Payments",
-                                    fontSize = 18.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = OffPayInk,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                                Text(
-                                    text = "Your latest transactions",
-                                    fontSize = 12.sp,
-                                    color = OffPayTextLightGray
-                                )
-                            }
-                        }
-
-                        TextButton(
-                            onClick = {
-                                context.startActivity(Intent(context, TransactionHistoryActivity::class.java))
-                            }
-                        ) {
-                            Text(
-                                text = "View All",
-                                fontSize = 12.sp,
-                                color = LocalOffPayAccentTheme.current.accent
-                            )
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.height(20.dp))
-
-                    when {
-                        isLoading -> {
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .heightIn(min = 288.dp)
-                                    .padding(vertical = 40.dp),
-                                horizontalAlignment = Alignment.CenterHorizontally
-                            ) {
-                                CircularProgressIndicator(
-                                    modifier = Modifier.size(32.dp),
-                                    color = LocalOffPayAccentTheme.current.primary,
-                                    strokeWidth = 3.dp
-                                )
-                                Spacer(modifier = Modifier.height(20.dp))
-                                Text(
-                                    text = "Loading transactions...",
-                                    fontSize = 14.sp,
-                                    fontWeight = FontWeight.Medium,
-                                    color = OffPayTextLightGray
-                                )
-                            }
-                        }
-
-                        error != null -> {
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .heightIn(min = 288.dp)
-                                    .padding(vertical = 40.dp),
-                                horizontalAlignment = Alignment.CenterHorizontally
-                            ) {
-                                Text(
-                                    text = "Failed to load transactions",
-                                    fontSize = 16.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = OffPayInk
-                                )
-                                Spacer(modifier = Modifier.height(6.dp))
-                                Text(
-                                    text = error ?: "Unknown error",
-                                    fontSize = 13.sp,
-                                    color = OffPayTextLightGray,
-                                    textAlign = TextAlign.Center
-                                )
-                                Spacer(modifier = Modifier.height(16.dp))
-                                TextButton(onClick = { onRetry() }) {
-                                    Text(
-                                        text = "Retry",
-                                        fontSize = 14.sp,
-                                        fontWeight = FontWeight.Medium,
-                                        color = LocalOffPayAccentTheme.current.primary
-                                    )
-                                }
-                            }
-                        }
-
-                        recentPayments.isEmpty() -> {
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .heightIn(min = 288.dp)
-                                    .padding(vertical = 40.dp),
-                                horizontalAlignment = Alignment.CenterHorizontally
-                            ) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(64.dp)
-                                        .background(OffPayMediumGray, CircleShape),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.History,
-                                        contentDescription = "No transactions",
-                                        modifier = Modifier.size(32.dp),
-                                        tint = OffPayTextLightGray
-                                    )
-                                }
-                                Spacer(modifier = Modifier.height(20.dp))
-                                Text(
-                                    text = "No transactions yet",
-                                    fontSize = 16.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = OffPayInk
-                                )
-                                Spacer(modifier = Modifier.height(6.dp))
-                                Text(
-                                    text = "Your payment history will appear here",
-                                    fontSize = 13.sp,
-                                    color = OffPayTextLightGray,
-                                    textAlign = TextAlign.Center
-                                )
-                            }
-                        }
-
-                        else -> {
-                            LazyColumn(
-                                modifier = Modifier.height(372.dp),
-                                verticalArrangement = Arrangement.spacedBy(10.dp)
-                            ) {
-                                items(recentPayments) { payment ->
-                                    TransactionItem(
-                                        payment = payment,
-                                        onClick = {
-                                            onTransaction(payment)
-                                        }
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-
-            Spacer(modifier = Modifier.height(24.dp))
+            // Recent payments live on the History page (bottom bar), not on home.
+            Spacer(modifier = Modifier.height(140.dp))
         }
+        OffPayBottomBar(
+            selected = OffPayTab.Home,
+            onHome = {},
+            onScan = onQRScanClick,
+            onHistory = { context.startActivity(Intent(context, TransactionHistoryActivity::class.java)) },
+            scanEnabled = !isScanning,
+            modifier = Modifier.align(Alignment.BottomCenter).widthIn(max = 520.dp)
+        )
     }
 }

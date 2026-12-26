@@ -5,7 +5,16 @@ package com.offpay.icc
 
 import com.offpay.icc.ui.theme.OffPayCanvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Text
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import com.offpay.icc.ui.theme.OffPayLeafGreen
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxSize
@@ -30,6 +39,7 @@ import androidx.compose.ui.unit.dp
 internal fun OnboardingPage(
     viewportTag: String,
     stackTag: String,
+    bottomBar: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     BoxWithConstraints(
@@ -52,7 +62,7 @@ internal fun OnboardingPage(
                 modifier = Modifier
                     .widthIn(max = 420.dp)
                     .fillMaxWidth()
-                    .padding(start = 24.dp, end = 24.dp, top = headerOffset, bottom = 24.dp)
+                    .padding(start = 24.dp, end = 24.dp, top = headerOffset, bottom = if (bottomBar != null) 120.dp else 24.dp)
             ) {
                 Column(
                     modifier = Modifier.fillMaxWidth().testTag(stackTag),
@@ -61,5 +71,41 @@ internal fun OnboardingPage(
                 )
             }
         }
+        if (bottomBar != null) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+                    .background(OffPayCanvas)
+                    .padding(horizontal = 24.dp, vertical = 16.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Box(Modifier.widthIn(max = 420.dp).fillMaxWidth()) { bottomBar() }
+            }
+        }
+    }
+}
+
+/** Primary "Next" action for onboarding pages. Nothing advances on its own. */
+@Composable
+internal fun OnboardingNextButton(
+    text: String,
+    enabled: Boolean,
+    tag: String,
+    onClick: () -> Unit
+) {
+    Button(
+        onClick = onClick,
+        enabled = enabled,
+        modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp).testTag(tag),
+        shape = RoundedCornerShape(14.dp),
+        colors = ButtonDefaults.buttonColors(
+            containerColor = OffPayLeafGreen,
+            contentColor = Color.White,
+            disabledContainerColor = OffPayLeafGreen.copy(alpha = 0.35f),
+            disabledContentColor = Color.White
+        )
+    ) {
+        Text(text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
     }
 }

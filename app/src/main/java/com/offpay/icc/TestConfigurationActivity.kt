@@ -245,12 +245,7 @@ fun TestConfigurationScreen(testHelper: TestConfigurationHelper) {
     BackHandler {
         if (!busy) openSetupReview(context)
     }
-    LaunchedEffect(ussdTestCompleted, upi123TestCompleted, allMethodsReady, busy) {
-        if (allMethodsReady && !busy && !advancedToMain) {
-            advancedToMain = true
-            testHelper.continueToMain()
-        }
-    }
+    // No auto-advance: the user moves on with Next once both methods are checked.
 
     Box(
         modifier = Modifier
@@ -258,7 +253,31 @@ fun TestConfigurationScreen(testHelper: TestConfigurationHelper) {
             .background(OffPayCanvas)
             .semantics { testTagsAsResourceId = true }
     ) {
-        OnboardingPage("config-content", "config-stack") {
+        OnboardingPage(
+            viewportTag = "config-content",
+            stackTag = "config-stack",
+            bottomBar = {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    if (!allMethodsReady) {
+                        Text(
+                            text = stringResource(R.string.config_next_hint),
+                            color = OffPayOnboardingSecondary,
+                            fontSize = 13.sp,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                            modifier = Modifier.padding(bottom = 10.dp)
+                        )
+                    }
+                    OnboardingNextButton(
+                        text = stringResource(R.string.onboarding_next),
+                        enabled = allMethodsReady && !busy && !advancedToMain,
+                        tag = "config-next"
+                    ) {
+                        advancedToMain = true
+                        testHelper.continueToMain()
+                    }
+                }
+            }
+        ) {
             TestSetupHeading()
             Spacer(modifier = Modifier.height(32.dp))
             val isJioSim = !SetupHelper.isPrimarySimUssdCapable(context)

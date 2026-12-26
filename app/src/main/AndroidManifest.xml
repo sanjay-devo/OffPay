@@ -59,6 +59,13 @@
             </intent-filter>
         </activity>
 
+        <!-- Onboarding permissions step -->
+        <activity
+            android:name=".PermissionsActivity"
+            android:exported="false"
+            android:theme="@style/Theme.OffPay"
+            android:screenOrientation="portrait" />
+
         <!-- QR Scanner Activity -->
         <activity
             android:name=".features.qr_scanner.presentation.QRScannerActivity"

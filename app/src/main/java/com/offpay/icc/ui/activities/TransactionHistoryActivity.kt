@@ -90,6 +90,17 @@ private fun isSameDay(c1: Calendar, c2: Calendar): Boolean =
         c1.get(Calendar.DAY_OF_YEAR) == c2.get(Calendar.DAY_OF_YEAR)
 
 class TransactionHistoryActivity : ComponentActivity() {
+    // Home already sits below this page; bring it forward (asking it to scan when QR Pay is tapped).
+    private fun openHome(scan: Boolean) {
+        startActivity(
+            android.content.Intent(this, com.offpay.icc.MainActivity::class.java)
+                .addFlags(android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP or android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                .putExtra(com.offpay.icc.MainActivity.EXTRA_START_SCAN, scan)
+        )
+        overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
+        finish()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setTheme(R.style.Theme_OffPay)
@@ -97,7 +108,9 @@ class TransactionHistoryActivity : ComponentActivity() {
             OffPayAccentProvider {
                 OffPayTheme {
                     TransactionHistoryScreen(
-                        onBackClick = { finish() }
+                        onBackClick = { finish() },
+                        onHomeClick = { openHome(scan = false) },
+                        onScanClick = { openHome(scan = true) }
                     )
                 }
             }
@@ -108,7 +121,9 @@ class TransactionHistoryActivity : ComponentActivity() {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TransactionHistoryScreen(
-    onBackClick: () -> Unit
+    onBackClick: () -> Unit,
+    onHomeClick: () -> Unit = onBackClick,
+    onScanClick: () -> Unit = {}
 ) {
     val transactionViewModel: TransactionViewModel = viewModel()
 
@@ -179,6 +194,7 @@ fun TransactionHistoryScreen(
                     .background(OffPayCanvas)
                     .statusBarsPadding()
                     .navigationBarsPadding()
+                    .padding(bottom = 118.dp)
             ) {
                 Spacer(modifier = Modifier.height(8.dp))
 
@@ -455,9 +471,16 @@ fun TransactionHistoryScreen(
                     }
                 }
             }
+            com.offpay.icc.ui.home.OffPayBottomBar(
+                selected = com.offpay.icc.ui.home.OffPayTab.History,
+                onHome = onHomeClick,
+                onScan = onScanClick,
+                onHistory = {},
+                modifier = Modifier.align(Alignment.BottomCenter).widthIn(max = 520.dp)
+            )
             SnackbarHost(
                 snackbar,
-                Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(16.dp)
+                Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 130.dp, start = 16.dp, end = 16.dp)
             )
         }
     }

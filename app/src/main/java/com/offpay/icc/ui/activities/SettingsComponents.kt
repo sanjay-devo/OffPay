@@ -32,6 +32,7 @@ import androidx.compose.material.icons.outlined.Phone
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -62,17 +63,21 @@ internal fun SettingsHeading(onBack: () -> Unit) {
         Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        TextButton(onClick = onBack, contentPadding = PaddingValues(end = 12.dp)) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, modifier = Modifier.size(20.dp))
-            Spacer(Modifier.width(6.dp))
-            Text(stringResource(R.string.settings_back), fontSize = 16.sp)
+        IconButton(onClick = onBack, modifier = Modifier.size(48.dp).testTag("settings-back")) {
+            Icon(
+                Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = stringResource(R.string.settings_back),
+                tint = OffPayInk,
+                modifier = Modifier.size(24.dp)
+            )
         }
-        Spacer(Modifier.weight(1f))
-        Icon(
-            Icons.Outlined.Settings,
-            contentDescription = stringResource(R.string.settings_title),
-            tint = LocalOffPayAccentTheme.current.primary,
-            modifier = Modifier.padding(end = 12.dp).size(26.dp).testTag("settings-icon")
+        Spacer(Modifier.width(8.dp))
+        Text(
+            stringResource(R.string.settings_title),
+            color = OffPayInk,
+            fontSize = 20.sp,
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.testTag("settings-title")
         )
     }
 }

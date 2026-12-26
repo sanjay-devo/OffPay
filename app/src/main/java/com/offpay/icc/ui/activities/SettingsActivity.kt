@@ -109,7 +109,6 @@ fun SettingsScreen(
 ) {
     val context = LocalContext.current
     val state = viewModel.state
-    val appearance by rememberHomeAppearance()
     val preferences = remember(context) { context.getSharedPreferences("OffPayPrefs", Context.MODE_PRIVATE) }
     var primarySimId by rememberSaveable { mutableStateOf(preferences.getString("selected_primary_sim", "").orEmpty()) }
     var dialog by rememberSaveable { mutableStateOf<String?>(null) }
@@ -117,26 +116,25 @@ fun SettingsScreen(
     LaunchedEffect(settingsRepository) { settingsRepository?.let { viewModel.loadFromRepository(it, context) } }
     LaunchedEffect(trigger) { viewModel.refreshPermissions(context) }
 
-    LazyColumn(
+    Column(
         modifier = Modifier
             .fillMaxSize()
             .background(OffPayCanvas)
             .statusBarsPadding()
             .navigationBarsPadding()
             .semantics { testTagsAsResourceId = true }
+    ) {
+    // The header stays pinned while the settings list scrolls underneath it.
+    Box(Modifier.fillMaxWidth().background(OffPayCanvas).padding(start = 12.dp, end = 24.dp)) {
+        SettingsHeading(onBackPressed)
+    }
+    LazyColumn(
+        modifier = Modifier
+            .fillMaxSize()
             .testTag("settings-content"),
         contentPadding = PaddingValues(start = 24.dp, end = 24.dp, bottom = 32.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        item { SettingsHeading(onBackPressed) }
-        item { SectionHeader(stringResource(R.string.settings_refined_appearance)) }
-        item {
-            AppearanceSettings(
-                appearance,
-                onToggleDesign = { appearance.copy(classic = !appearance.classic).save(context) },
-                onToggleColor = { appearance.copy(monochrome = !appearance.monochrome).save(context) }
-            )
-        }
         item { SectionHeader(stringResource(R.string.settings_refined_payments)) }
         item {
             GroupCard {
@@ -184,6 +182,8 @@ fun SettingsScreen(
                 )
             }
         }
+    }
+
     }
 
     when (dialog) {

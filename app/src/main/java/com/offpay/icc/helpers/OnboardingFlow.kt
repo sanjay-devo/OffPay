@@ -11,16 +11,16 @@ import com.offpay.icc.AppearanceSetupActivity
 import com.offpay.icc.MainActivity
 import com.offpay.icc.ui.home.HomeAppearance
 
-/** Appearance is a one-time introduction, independent of bank/SIM checks. */
+/**
+ * The home look is fixed (classic layout, OffPay palette), so the old appearance
+ * introduction no longer runs: finishing the payment checks goes straight home.
+ */
 object OnboardingFlow {
     const val APPEARANCE_COMPLETED = "appearance_setup_completed"
     const val WELCOME_COMPLETED = "welcome_completed"
 
-    fun needsAppearance(context: Context): Boolean {
-        val preferences = context.getSharedPreferences("OffPayPrefs", Context.MODE_PRIVATE)
-        return !preferences.getBoolean(APPEARANCE_COMPLETED, false) ||
-            !preferences.getBoolean(WELCOME_COMPLETED, false)
-    }
+    @Suppress("UNUSED_PARAMETER", "FunctionOnlyReturningConstant")
+    fun needsAppearance(context: Context): Boolean = false
 
     fun hasChosenAppearance(context: Context): Boolean =
         context.getSharedPreferences("OffPayPrefs", Context.MODE_PRIVATE)
@@ -47,9 +47,7 @@ object OnboardingFlow {
             .apply()
     }
 
-    fun afterPayments(activity: Activity) {
-        if (needsAppearance(activity)) openAppearance(activity) else openHome(activity)
-    }
+    fun afterPayments(activity: Activity) = openHome(activity)
 
     fun openAppearance(activity: Activity) {
         activity.startActivity(Intent(activity, AppearanceSetupActivity::class.java))
