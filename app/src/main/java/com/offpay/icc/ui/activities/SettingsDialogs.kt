@@ -55,17 +55,11 @@ internal fun BankPickerDialog(
     onBankSelected: (Bank) -> Unit,
     onDismiss: () -> Unit
 ) {
-    SettingsSheet(stringResource(R.string.settings_bank_title), onDismiss, "settings-bank-dialog") {
-        SettingsChoiceGroup {
-            banks.forEachIndexed { index, bank ->
-                if (index > 0) SettingsChoiceDivider()
-                SettingsChoice(
-                    SettingsChoicePresentation("bank-" + bank.id, bank.name),
-                    bank.id == selectedBank.id
-                ) { onBankSelected(bank) }
-            }
-        }
-    }
+    com.offpay.icc.ui.components.BankSearchDialog(
+        selectedId = selectedBank.id,
+        onSelected = { id -> banks.firstOrNull { it.id == id }?.let(onBankSelected) },
+        onDismiss = onDismiss
+    )
 }
 
 @Composable

@@ -100,20 +100,7 @@ class SetupHelper(
     /**
      * Get available banks
      */
-    fun getBanks(): List<Pair<String, String>> {
-        return listOf(
-            "sbi" to "State Bank of India",
-            "hdfc" to "HDFC Bank",
-            "icici" to "ICICI Bank",
-            "axis" to "Axis Bank",
-            "kotak" to "Kotak Mahindra Bank",
-            "pnb" to "Punjab National Bank",
-            "bob" to "Bank of Baroda",
-            "yes" to "Yes Bank",
-            "idbi" to "IDBI Bank",
-            "canara" to "Canara Bank"
-        )
-    }
+    fun getBanks(): List<Pair<String, String>> = com.offpay.icc.data.BankCatalog.all
 
     /**
      * Get available SIM carriers

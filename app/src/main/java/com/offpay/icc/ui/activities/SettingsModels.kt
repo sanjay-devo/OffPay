@@ -40,18 +40,7 @@ internal data class SettingsChoicePresentation(
 )
 
 // Bank Data
-val banks = listOf(
-    Bank("hdfc", "HDFC Bank"),
-    Bank("sbi", "State Bank of India"),
-    Bank("icici", "ICICI Bank"),
-    Bank("axis", "Axis Bank"),
-    Bank("kotak", "Kotak Mahindra Bank"),
-    Bank("pnb", "Punjab National Bank"),
-    Bank("bob", "Bank of Baroda"),
-    Bank("yes", "Yes Bank"),
-    Bank("idbi", "IDBI Bank"),
-    Bank("canara", "Canara Bank")
-)
+val banks = com.offpay.icc.data.BankCatalog.all.map { (id, name) -> Bank(id, name) }
 
 // ViewModel
 class SettingsViewModel : androidx.lifecycle.ViewModel() {

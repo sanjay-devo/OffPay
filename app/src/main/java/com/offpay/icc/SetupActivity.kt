@@ -11,6 +11,7 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -225,6 +226,10 @@ private fun SetupSelectionRow(
         onEditing(field.tag, expanded)
         onDispose { onEditing(field.tag, false) }
     }
+    if (field == SetupField.Bank) {
+        BankSelectionRow(field, options, selected, expanded, { expanded = it }, onSelected)
+        return
+    }
     ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = {
         expanded = it
         onEditing(field.tag, it)
@@ -270,6 +275,45 @@ private fun SetupSelectionRow(
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun BankSelectionRow(
+    field: SetupField,
+    options: List<Pair<String, String>>,
+    selected: String,
+    open: Boolean,
+    setOpen: (Boolean) -> Unit,
+    onSelected: (String) -> Unit
+) {
+    val accent = LocalOffPayAccentTheme.current
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag(field.tag)
+            .clickable(role = androidx.compose.ui.semantics.Role.Button) { setOpen(true) }
+            .heightIn(min = 76.dp)
+            .padding(horizontal = 18.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(Icons.Outlined.AccountBalance, contentDescription = null, tint = accent.primary, modifier = Modifier.size(22.dp))
+        Spacer(Modifier.width(12.dp))
+        SetupSelectionText(field, options, selected, Modifier.weight(1f))
+        Spacer(Modifier.width(12.dp))
+        CompositionLocalProvider(LocalContentColor provides OffPayOnboardingSecondary) {
+            ExposedDropdownMenuDefaults.TrailingIcon(expanded = open)
+        }
+    }
+    if (open) {
+        com.offpay.icc.ui.components.BankSearchDialog(
+            selectedId = selected,
+            onSelected = {
+                setOpen(false)
+                onSelected(it)
+            },
+            onDismiss = { setOpen(false) }
+        )
     }
 }
 

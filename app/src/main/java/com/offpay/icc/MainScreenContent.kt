@@ -193,16 +193,4 @@ private fun MainDialogs(
     }
 }
 
-private fun homeBankName(bank: String): String = when (bank) {
-    "sbi" -> "State Bank of India"
-    "hdfc" -> "HDFC Bank"
-    "icici" -> "ICICI Bank"
-    "axis" -> "Axis Bank"
-    "kotak" -> "Kotak Mahindra Bank"
-    "pnb" -> "Punjab National Bank"
-    "bob" -> "Bank of Baroda"
-    "yes" -> "Yes Bank"
-    "idbi" -> "IDBI Bank"
-    "canara" -> "Canara Bank"
-    else -> "HDFC Bank"
-}
+private fun homeBankName(bank: String): String = com.offpay.icc.data.BankCatalog.nameFor(bank)

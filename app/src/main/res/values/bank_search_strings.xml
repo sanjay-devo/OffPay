@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bank_search_title">Choose your bank</string>
+    <string name="bank_search_hint">Search bank name</string>
+    <string name="bank_search_empty">No bank found. Pick "Other bank" if yours is missing.</string>
+    <string name="bank_search_cancel">Cancel</string>
+</resources>
