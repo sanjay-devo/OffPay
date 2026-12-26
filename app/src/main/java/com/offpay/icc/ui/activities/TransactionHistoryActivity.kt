@@ -3,6 +3,8 @@
 
 package com.offpay.icc.ui.activities
 
+import com.offpay.icc.ui.theme.OffPayCanvas
+import com.offpay.icc.ui.theme.OffPayInk
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -161,19 +163,19 @@ fun TransactionHistoryScreen(
 
     Surface(
         modifier = Modifier.fillMaxSize().semantics { testTagsAsResourceId = true },
-        color = Color.Black
+        color = OffPayCanvas
     ) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color.Black)
+                .background(OffPayCanvas)
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .widthIn(max = 420.dp)
                     .align(Alignment.Center)
-                    .background(Color.Black)
+                    .background(OffPayCanvas)
                     .statusBarsPadding()
                     .navigationBarsPadding()
             ) {
@@ -202,7 +204,7 @@ fun TransactionHistoryScreen(
                         IconButton(onClick = onBackClick, modifier = Modifier.size(48.dp)) {
                             Box(
                                 Modifier.size(36.dp).clip(CircleShape)
-                                    .background(Color.White.copy(alpha = 0.22f)),
+                                    .background(OffPayInk.copy(alpha = 0.22f)),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
@@ -237,7 +239,7 @@ fun TransactionHistoryScreen(
                         ) {
                             Box(
                                 Modifier.size(36.dp).clip(CircleShape).background(
-                                    Color.White.copy(alpha = if (showSearchBar) 0.35f else 0.22f)
+                                    OffPayInk.copy(alpha = if (showSearchBar) 0.35f else 0.22f)
                                 ),
                                 contentAlignment = Alignment.Center
                             ) {
@@ -297,8 +299,8 @@ fun TransactionHistoryScreen(
                             }
                         },
                         colors = OutlinedTextFieldDefaults.colors(
-                            focusedTextColor = Color.White,
-                            unfocusedTextColor = Color.White,
+                            focusedTextColor = OffPayInk,
+                            unfocusedTextColor = OffPayInk,
                             focusedBorderColor = accent.primary,
                             unfocusedBorderColor = Color.Transparent,
                             focusedContainerColor = OffPayDarkGray,
@@ -352,7 +354,7 @@ fun TransactionHistoryScreen(
                                     text = "Something went wrong",
                                     fontSize = 16.sp,
                                     fontWeight = FontWeight.SemiBold,
-                                    color = Color.White
+                                    color = OffPayInk
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
                                 TextButton(onClick = { transactionViewModel.loadHistory() }) {
@@ -397,7 +399,7 @@ fun TransactionHistoryScreen(
                                     },
                                     fontSize = 16.sp,
                                     fontWeight = FontWeight.SemiBold,
-                                    color = Color.White
+                                    color = OffPayInk
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Text(
@@ -501,7 +503,7 @@ private fun TransactionHistoryItem(
                 text = displayName,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.Medium,
-                color = Color.White,
+                color = OffPayInk,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -524,7 +526,7 @@ private fun TransactionHistoryItem(
                     text = stringResource(R.string.amount_rupees, CurrencyFormat.inr(transaction.amount)),
                     fontSize = 16.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color.White,
+                    color = OffPayInk,
                     maxLines = 1
                 )
                 Spacer(modifier = Modifier.height(4.dp))
@@ -547,7 +549,7 @@ private fun TransactionAvatar(initial: Char) {
             text = initial.toString(),
             fontSize = 16.sp,
             fontWeight = FontWeight.SemiBold,
-            color = Color.White
+            color = OffPayInk
         )
     }
 }

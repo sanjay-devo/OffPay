@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 package com.offpay.icc.ui.home
 
+import com.offpay.icc.ui.theme.OffPayInk
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -183,7 +184,7 @@ private fun ModernHistoryContent(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(vertical = 30.dp)
         ) {
             Text(stringResource(R.string.error_load_transactions), color = HomeColors.muted, fontSize = 14.sp)
-            TextButton(onClick = onRetry) { Text(stringResource(R.string.home_retry), color = Color.White) }
+            TextButton(onClick = onRetry) { Text(stringResource(R.string.home_retry), color = OffPayInk) }
         }
         state.payments.isEmpty() -> Unit
         else -> LazyColumn(
@@ -268,7 +269,7 @@ private fun ModernHistoryEmpty(modifier: Modifier) {
     Box(modifier, contentAlignment = Alignment.BottomCenter) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Box(
-                Modifier.size(52.dp).background(Color.White.copy(alpha = .05f), CircleShape),
+                Modifier.size(52.dp).background(OffPayInk.copy(alpha = .05f), CircleShape),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(Icons.Default.History, null, Modifier.size(24.dp), tint = HomeColors.muted)
@@ -276,7 +277,7 @@ private fun ModernHistoryEmpty(modifier: Modifier) {
             Spacer(Modifier.height(12.dp))
             Text(
                 stringResource(R.string.home_empty),
-                color = Color.White,
+                color = OffPayInk,
                 fontSize = 16.sp,
                 lineHeight = 24.sp,
                 fontWeight = FontWeight.SemiBold

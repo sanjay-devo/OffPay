@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 package com.offpay.icc
 
+import com.offpay.icc.ui.theme.OffPayInk
 import android.Manifest
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -115,7 +116,7 @@ internal fun PayContactContent(onDismiss: () -> Unit, onConfirm: (String, String
         title = {
             Text(
                 stringResource(R.string.pay_contact_title),
-                color = Color.White,
+                color = OffPayInk,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.SemiBold
             )
@@ -199,8 +200,8 @@ private fun ContactPhoneField(state: PayContactState, chooseContact: () -> Unit)
             singleLine = true,
             modifier = Modifier.weight(1f),
             colors = OutlinedTextFieldDefaults.colors(
-                focusedTextColor = Color.White,
-                unfocusedTextColor = Color.White,
+                focusedTextColor = OffPayInk,
+                unfocusedTextColor = OffPayInk,
                 focusedBorderColor = OffPayOutlineGray,
                 unfocusedBorderColor = OffPayLightGray,
                 focusedContainerColor = Color.Transparent,
@@ -233,8 +234,8 @@ private fun ContactAmountField(state: PayContactState) {
         isError = state.isOverCap,
         modifier = Modifier.fillMaxWidth(),
         colors = OutlinedTextFieldDefaults.colors(
-            focusedTextColor = Color.White,
-            unfocusedTextColor = Color.White,
+            focusedTextColor = OffPayInk,
+            unfocusedTextColor = OffPayInk,
             focusedBorderColor = if (state.isOverCap) OffPayStatusError else OffPayOutlineGray,
             unfocusedBorderColor = if (state.isOverCap) OffPayStatusError else OffPayLightGray,
             focusedContainerColor = Color.Transparent,

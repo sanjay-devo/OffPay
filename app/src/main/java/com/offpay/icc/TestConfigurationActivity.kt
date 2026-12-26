@@ -3,6 +3,8 @@
 
 package com.offpay.icc
 
+import com.offpay.icc.ui.theme.OffPayCanvas
+import com.offpay.icc.ui.theme.OffPayInk
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -253,7 +255,7 @@ fun TestConfigurationScreen(testHelper: TestConfigurationHelper) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.Black)
+            .background(OffPayCanvas)
             .semantics { testTagsAsResourceId = true }
     ) {
         OnboardingPage("config-content", "config-stack") {
@@ -297,7 +299,7 @@ fun TestConfigurationScreen(testHelper: TestConfigurationHelper) {
                 HorizontalDivider(
                     modifier = Modifier.padding(start = 60.dp),
                     thickness = 0.5.dp,
-                    color = Color.White.copy(alpha = 0.12f)
+                    color = OffPayInk.copy(alpha = 0.12f)
                 )
                 PaymentMethodRow(
                     method = PaymentMethodPresentation(
@@ -438,7 +440,7 @@ private fun TestSetupHeading() {
         Text(
             text = stringResource(R.string.test_setup_title),
             modifier = Modifier.testTag("config-title"),
-            color = Color.White,
+            color = OffPayInk,
             fontSize = 31.sp,
             lineHeight = 37.sp,
             fontWeight = FontWeight.SemiBold,
@@ -515,7 +517,7 @@ private fun PaymentMethodText(method: PaymentMethodPresentation, modifier: Modif
             fontSize = 17.sp,
             lineHeight = 22.sp,
             fontWeight = FontWeight.Medium,
-            color = if (method.status == PaymentMethodStatus.Unavailable) OffPayTextLightGray else Color.White
+            color = if (method.status == PaymentMethodStatus.Unavailable) OffPayTextLightGray else OffPayInk
         )
         Spacer(modifier = Modifier.height(4.dp))
         Text(

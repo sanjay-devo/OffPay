@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 package com.offpay.icc.ui.home
 
+import com.offpay.icc.ui.theme.OffPayCanvas
+import com.offpay.icc.ui.theme.OffPayInk
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -111,9 +113,9 @@ fun HomeDashboard(
     }
     val classic = appearance.classic
     val palette = accentThemeFor(appearance)
-    val canvas = if (classic) Color.Black else HomeColors.modernCanvas
+    val canvas = if (classic) OffPayCanvas else HomeColors.modernCanvas
     val controls = if (appearance.monochrome) HomeColors.pearl else palette.headerGradientEnd
-    val controlInk = if (appearance.monochrome) HomeColors.controlInk else Color.White
+    val controlInk = if (appearance.monochrome) HomeColors.controlInk else OffPayInk
     val scanState =
         stringResource(
             when {
@@ -217,12 +219,12 @@ private fun BrandCard(
     val palette = accentThemeFor(appearance)
     val ink = when {
         mono -> if (web) HomeColors.webInk else HomeColors.ink
-        web -> Color.White
+        web -> OffPayInk
         else -> HomeColors.blueInk
     }
     val muted = when {
         mono -> HomeColors.cardMuted
-        web -> Color.White.copy(alpha = .82f)
+        web -> OffPayInk.copy(alpha = .82f)
         else -> HomeColors.blueMuted
     }
     val gradient = if (mono) {
@@ -262,7 +264,7 @@ private fun BrandCard(
                             Modifier.size(
                                 32.dp
                             ).background(
-                                (if (mono) Color.Black.copy(alpha = .045f) else Color.White.copy(alpha = .3f)),
+                                (if (mono) Color.Black.copy(alpha = .045f) else OffPayInk.copy(alpha = .3f)),
                                 CircleShape
                             ),
                             contentAlignment = Alignment.Center
@@ -340,7 +342,7 @@ private fun BrandCard(
             ) {
                 Box(
                     Modifier.size(30.dp).background(
-                        Color.White.copy(alpha = .3f),
+                        OffPayInk.copy(alpha = .3f),
                         CircleShape
                     ),
                     contentAlignment = Alignment.Center
@@ -471,7 +473,7 @@ private fun ClassicAction(
             ),
             enabled, state, scan, corner = 24.dp, onClick = onClick
         )
-        Text(stringResource(label), color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+        Text(stringResource(label), color = OffPayInk, fontSize = 14.sp, fontWeight = FontWeight.Medium)
     }
 }
 
@@ -508,7 +510,7 @@ private fun RecentPayments(
                 Column(Modifier.weight(1f)) {
                     Text(
                         stringResource(R.string.home_recent),
-                        color = Color.White,
+                        color = OffPayInk,
                         fontSize = 17.sp,
                         lineHeight = 24.sp,
                         fontWeight = FontWeight.SemiBold
@@ -534,7 +536,7 @@ private fun RecentPayments(
                             color = HomeColors.muted,
                             fontSize = 14.sp
                         )
-                        TextButton(onClick = onRetry) { Text(stringResource(R.string.home_retry), color = Color.White) }
+                        TextButton(onClick = onRetry) { Text(stringResource(R.string.home_retry), color = OffPayInk) }
                     }
                     payments.isEmpty() -> Box(
                         Modifier.fillMaxWidth().height(if (classic) 272.dp else 208.dp),
@@ -579,7 +581,7 @@ private fun RecentPayments(
                             Column(Modifier.weight(1f).padding(end = 12.dp)) {
                                 Text(
                                     payment.recipientLabel ?: stringResource(R.string.detail_recipient_unknown),
-                                    color = Color.White,
+                                    color = OffPayInk,
                                     fontSize = 16.sp,
                                     lineHeight = 23.sp,
                                     maxLines = 1,
@@ -609,7 +611,7 @@ private fun RecentPayments(
                         if (index < payments.lastIndex) {
                             HorizontalDivider(
                                 Modifier.padding(start = if (classic) 0.dp else 46.dp),
-                                color = Color.White.copy(alpha = .075f)
+                                color = OffPayInk.copy(alpha = .075f)
                             )
                         }
                     }

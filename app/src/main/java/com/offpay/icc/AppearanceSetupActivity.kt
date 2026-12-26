@@ -3,6 +3,8 @@
 
 package com.offpay.icc
 
+import com.offpay.icc.ui.theme.OffPayCanvas
+import com.offpay.icc.ui.theme.OffPayInk
 import android.animation.ValueAnimator
 import android.content.Intent
 import android.os.Bundle
@@ -160,7 +162,7 @@ private fun AppearanceHeading() {
     Text(
         stringResource(R.string.appearance_title),
         modifier = Modifier.testTag("appearance-title"),
-        color = Color.White,
+        color = OffPayInk,
         fontSize = 31.sp,
         fontWeight = FontWeight.SemiBold,
         textAlign = TextAlign.Center
@@ -196,7 +198,7 @@ private fun AppearanceChoice(
     ) {
         HomeAppearancePreview(appearance, Modifier.size(width = 108.dp, height = 112.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(label, color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Medium)
+            Text(label, color = OffPayInk, fontSize = 18.sp, fontWeight = FontWeight.Medium)
             Text(description, color = OffPayOnboardingSecondary, fontSize = 14.sp, lineHeight = 20.sp)
         }
     }
@@ -229,7 +231,7 @@ private fun WelcomeMessage(onComplete: () -> Unit) {
         }
     }
     Box(
-        modifier = Modifier.fillMaxSize().background(Color.Black)
+        modifier = Modifier.fillMaxSize().background(OffPayCanvas)
             .statusBarsPadding().navigationBarsPadding()
             .semantics { testTagsAsResourceId = true }
             .testTag("welcome-content")

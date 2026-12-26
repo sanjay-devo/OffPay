@@ -24,13 +24,14 @@ data class OffPayAccentTheme(
     val onPrimaryDark: Color = onAccent
 )
 
+/** DESIGN.md: leaf green actions on a brand-yellow header. */
 val BlueAccentTheme = OffPayAccentTheme(
-    primary = Color(0xFF5B8DEF),
-    primaryDark = Color(0xFF1976D2),
-    headerGradientStart = Color(0xFF7BA8F5),
-    headerGradientEnd = Color(0xFF6A96EE),
-    accent = Color(0xFF4A90E2),
-    accentLight = Color(0xFF4A9EFF)
+    primary = Color(0xFF318616),
+    primaryDark = Color(0xFF0C831F),
+    headerGradientStart = Color(0xFFF8CB46),
+    headerGradientEnd = Color(0xFFF6C033),
+    accent = Color(0xFF318616),
+    accentLight = Color(0xFF3FA21E)
 )
 
 val LocalOffPayAccentTheme = compositionLocalOf { BlueAccentTheme }

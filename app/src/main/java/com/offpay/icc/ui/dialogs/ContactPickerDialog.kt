@@ -3,6 +3,7 @@
 
 package com.offpay.icc.ui.dialogs
 
+import com.offpay.icc.ui.theme.OffPayInk
 import android.content.ContentResolver
 import android.database.Cursor
 import android.provider.ContactsContract
@@ -109,7 +110,7 @@ fun ContactPickerDialog(
             ) {
                 Text(
                     stringResource(R.string.polish_contacts_title),
-                    color = Color.White,
+                    color = OffPayInk,
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -144,8 +145,8 @@ fun ContactPickerDialog(
                         )
                     },
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedTextColor = Color.White,
-                        unfocusedTextColor = Color.White,
+                        focusedTextColor = OffPayInk,
+                        unfocusedTextColor = OffPayInk,
                         focusedBorderColor = OffPayOutlineGray,
                         unfocusedBorderColor = OffPayLightGray,
                         cursorColor = LocalOffPayAccentTheme.current.accent,
@@ -287,7 +288,7 @@ fun ContactItem(
             ) {
                 Text(
                     text = contact.name,
-                    color = Color.White,
+                    color = OffPayInk,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Medium,
                     maxLines = 1,

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 package com.offpay.icc
 
+import com.offpay.icc.ui.theme.OffPayCanvas
 import android.content.Context
 import android.content.Intent
 import androidx.compose.foundation.background
@@ -60,8 +61,8 @@ internal fun OffPayMainContent(
     com.offpay.icc.ui.components.SmsPermissionNotice()
     val transactionViewModel: TransactionViewModel = viewModel()
     val state = rememberMainScreenState(transactionViewModel)
-    Surface(modifier = Modifier.fillMaxSize(), color = Color.Black) {
-        Box(Modifier.fillMaxSize().background(Color.Black)) {
+    Surface(modifier = Modifier.fillMaxSize(), color = OffPayCanvas) {
+        Box(Modifier.fillMaxSize().background(OffPayCanvas)) {
             MainDashboard(state, transactionViewModel, onQRScanClick)
             MainDialogs(state, transactionViewModel, onInitiateTransfer, onRequestOverlayPermission)
         }

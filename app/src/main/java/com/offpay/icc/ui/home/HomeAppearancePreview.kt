@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 package com.offpay.icc.ui.home
 
+import com.offpay.icc.ui.theme.OffPayCanvas
+import com.offpay.icc.ui.theme.OffPayInk
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -35,9 +37,9 @@ import com.offpay.icc.ui.theme.accentThemeFor
 fun HomeAppearancePreview(appearance: HomeAppearance, modifier: Modifier = Modifier) {
     val palette = accentThemeFor(appearance)
     val control = palette.headerGradientEnd
-    val ink = if (appearance.monochrome) HomeColors.ink else Color.White
+    val ink = if (appearance.monochrome) HomeColors.ink else OffPayInk
     Column(
-        modifier.clip(RoundedCornerShape(14.dp)).background(Color.Black)
+        modifier.clip(RoundedCornerShape(14.dp)).background(OffPayCanvas)
             .clearAndSetSemantics {}.padding(10.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {

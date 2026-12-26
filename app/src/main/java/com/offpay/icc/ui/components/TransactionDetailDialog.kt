@@ -3,6 +3,8 @@
 
 package com.offpay.icc.ui.components
 
+import com.offpay.icc.ui.theme.OffPayCanvas
+import com.offpay.icc.ui.theme.OffPayInk
 import android.animation.ValueAnimator
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -87,7 +89,7 @@ fun TransactionDetailDialog(
         ReceiptWindowMotion()
         CompositionLocalProvider(LocalDensity provides dialogDensity) {
             Box(
-                Modifier.fillMaxSize().background(Color.Black).semantics {
+                Modifier.fillMaxSize().background(OffPayCanvas).semantics {
                     testTagsAsResourceId = true
                 }.testTag("transaction-detail-dialog")
             ) {
@@ -101,7 +103,7 @@ fun TransactionDetailDialog(
                     Spacer(Modifier.height(16.dp))
                     Text(
                         stringResource(R.string.detail_title),
-                        color = Color.White,
+                        color = OffPayInk,
                         fontSize = 31.sp,
                         lineHeight = 37.sp,
                         fontWeight = FontWeight.SemiBold,
@@ -160,7 +162,7 @@ fun TransactionDetailDialog(
                                 HorizontalDivider(
                                     Modifier.padding(start = 52.dp),
                                     thickness = 0.5.dp,
-                                    color = Color.White.copy(alpha = 0.10f)
+                                    color = OffPayInk.copy(alpha = 0.10f)
                                 )
                             }
                         }
@@ -220,7 +222,7 @@ private fun DetailRow(field: ReceiptField, onCopy: () -> Unit) {
         Icon(field.icon, contentDescription = null, tint = accent.primary, modifier = Modifier.size(22.dp))
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text(field.label, fontSize = 17.sp, fontWeight = FontWeight.Medium, color = Color.White)
+            Text(field.label, fontSize = 17.sp, fontWeight = FontWeight.Medium, color = OffPayInk)
             Spacer(Modifier.height(4.dp))
             Text(field.value, fontSize = 13.sp, lineHeight = 18.sp, color = field.valueColor)
         }

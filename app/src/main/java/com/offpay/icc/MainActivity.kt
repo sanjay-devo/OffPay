@@ -7,6 +7,7 @@
 
 package com.offpay.icc
 
+import com.offpay.icc.ui.theme.OffPayInk
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
@@ -364,7 +365,7 @@ private fun ScanQrButton(
                     },
                     shape = CircleShape
                 )
-                .border(1.dp, Color.White.copy(alpha = 0.15f), CircleShape)
+                .border(1.dp, OffPayInk.copy(alpha = 0.15f), CircleShape)
                 .pointerInput(Unit) {
                     detectTapGestures(
                         onPress = {
@@ -388,7 +389,7 @@ private fun ScanQrButton(
                 contentDescription = stringResource(
                     if (isUssdReady) R.string.home_scan_qr else R.string.home_setup_ussd
                 ),
-                tint = if (isUssdReady) Color.White else Color.White.copy(alpha = 0.5f),
+                tint = if (isUssdReady) OffPayInk else OffPayInk.copy(alpha = 0.5f),
                 modifier = Modifier.size(32.dp)
             )
         }
@@ -401,7 +402,7 @@ private fun ScanQrButton(
             },
             fontSize = 15.sp,
             fontWeight = FontWeight.SemiBold,
-            color = if (isUssdReady) Color.White else OffPayTextLightGray,
+            color = if (isUssdReady) OffPayInk else OffPayTextLightGray,
             textAlign = TextAlign.Center,
             style = TextStyle(
                 shadow = Shadow(Color.Black.copy(alpha = 0.6f), Offset(0f, 1f), 3f)
@@ -419,19 +420,19 @@ private fun ScanQrButton(
             modifier = Modifier
                 .width(50.dp)
                 .height(1.dp)
-                .background(Color.White.copy(alpha = 0.3f))
+                .background(OffPayInk.copy(alpha = 0.3f))
         )
         Spacer(modifier = Modifier.width(12.dp))
         Box(
             modifier = Modifier
-                .background(Color.White.copy(alpha = 0.1f), CircleShape)
+                .background(OffPayInk.copy(alpha = 0.1f), CircleShape)
                 .padding(horizontal = 10.dp, vertical = 4.dp)
         ) {
             Text(
                 text = "OR",
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Medium,
-                color = Color.White.copy(alpha = 0.8f)
+                color = OffPayInk.copy(alpha = 0.8f)
             )
         }
         Spacer(modifier = Modifier.width(12.dp))
@@ -439,7 +440,7 @@ private fun ScanQrButton(
             modifier = Modifier
                 .width(50.dp)
                 .height(1.dp)
-                .background(Color.White.copy(alpha = 0.3f))
+                .background(OffPayInk.copy(alpha = 0.3f))
         )
     }
 }
@@ -492,7 +493,7 @@ private fun PayContactButton(
                     },
                     shape = RoundedCornerShape(20.dp)
                 )
-                .border(1.dp, Color.White.copy(alpha = 0.15f), RoundedCornerShape(20.dp))
+                .border(1.dp, OffPayInk.copy(alpha = 0.15f), RoundedCornerShape(20.dp))
                 .pointerInput(Unit) {
                     detectTapGestures(
                         onPress = {
@@ -508,7 +509,7 @@ private fun PayContactButton(
             Icon(
                 imageVector = if (isUpi123Ready) Icons.Default.Person else Icons.Default.Lock,
                 contentDescription = if (isUpi123Ready) "Pay Contact" else "Set up UPI 123 IVR",
-                tint = if (isUpi123Ready) Color.White else Color.White.copy(alpha = 0.5f),
+                tint = if (isUpi123Ready) OffPayInk else OffPayInk.copy(alpha = 0.5f),
                 modifier = Modifier.size(32.dp)
             )
         }
@@ -517,7 +518,7 @@ private fun PayContactButton(
             text = if (isUpi123Ready) "Pay Contact" else "Set up UPI 123 IVR",
             fontSize = 15.sp,
             fontWeight = FontWeight.SemiBold,
-            color = if (isUpi123Ready) Color.White else OffPayTextLightGray,
+            color = if (isUpi123Ready) OffPayInk else OffPayTextLightGray,
             textAlign = TextAlign.Center,
             style = TextStyle(
                 shadow = Shadow(Color.Black.copy(alpha = 0.6f), Offset(0f, 1f), 3f)
@@ -563,7 +564,7 @@ fun TransactionItem(payment: PaymentDetails, onClick: () -> Unit) {
                     text = payment.recipientLabel ?: stringResource(R.string.detail_recipient_unknown),
                     fontSize = 16.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color.White,
+                    color = OffPayInk,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -655,7 +656,7 @@ fun PermissionExplanationDialog(
                 text = title,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = Color.White
+                color = OffPayInk
             )
         },
         text = {

@@ -3,6 +3,7 @@
 
 package com.offpay.icc
 
+import com.offpay.icc.ui.theme.OffPayInk
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -203,7 +204,7 @@ private fun SetupHeading() {
     Text(
         text = stringResource(R.string.setup_refined_title),
         modifier = Modifier.testTag("setup-title"),
-        color = Color.White,
+        color = OffPayInk,
         fontSize = 31.sp,
         fontWeight = FontWeight.SemiBold,
         textAlign = TextAlign.Center
@@ -274,7 +275,7 @@ private fun SetupSelectionRow(
         ) {
             options.forEach { (value, title) ->
                 DropdownMenuItem(
-                    text = { Text(title, color = Color.White, fontSize = 16.sp) },
+                    text = { Text(title, color = OffPayInk, fontSize = 16.sp) },
                     onClick = {
                         expanded = false
                         onEditing(field.tag, false)
@@ -296,7 +297,7 @@ private fun SetupSelectionText(
     Column(modifier) {
         Text(
             stringResource(field.label),
-            color = Color.White,
+            color = OffPayInk,
             fontSize = 17.sp,
             fontWeight = FontWeight.Medium
         )
@@ -315,7 +316,7 @@ private fun SetupDivider() {
     HorizontalDivider(
         modifier = Modifier.padding(start = 52.dp),
         thickness = 0.5.dp,
-        color = Color.White.copy(alpha = 0.08f)
+        color = OffPayInk.copy(alpha = 0.08f)
     )
 }
 
@@ -344,7 +345,7 @@ private fun DisclaimerSection(isAccepted: Boolean, onAcceptedChange: (Boolean) -
                 modifier = Modifier.size(24.dp).clearAndSetSemantics { },
                 colors = CheckboxDefaults.colors(
                     checkedColor = accent.primary,
-                    checkmarkColor = Color.White,
+                    checkmarkColor = OffPayInk,
                     uncheckedColor = OffPayOnboardingOutline
                 )
             )

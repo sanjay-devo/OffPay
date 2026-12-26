@@ -4,7 +4,7 @@
 package com.offpay.icc.ui.theme
 
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.platform.LocalView
@@ -28,13 +28,13 @@ fun OffPayTheme(
         SideEffect {
             val window = view.context.findComponentActivity()?.window ?: return@SideEffect
             // Set status bar to black to match the dark UI theme
-            window.statusBarColor = android.graphics.Color.BLACK
-            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = false
+            window.statusBarColor = android.graphics.Color.rgb(0xF5, 0xF8, 0xFA)
+            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = true
         }
     }
 
     MaterialTheme(
-        colorScheme = darkColorScheme(
+        colorScheme = lightColorScheme(
             primary = accent.primary, onPrimary = accent.onAccent,
             secondary = accent.accent, onSecondary = accent.onAccent,
             tertiary = accent.accentLight, onTertiary = accent.onAccent,

@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 package com.offpay.icc.ui.home
 
+import com.offpay.icc.ui.theme.OffPayCanvas
+import com.offpay.icc.ui.theme.OffPayInk
 import android.content.Intent
 import android.provider.Settings
 import androidx.compose.foundation.background
@@ -81,13 +83,13 @@ fun LegacyHomeDashboard(
     isScanning: Boolean
 ) {
     val context = LocalContext.current
-    Box(Modifier.fillMaxSize().background(Color.Black)) {
+    Box(Modifier.fillMaxSize().background(OffPayCanvas)) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .widthIn(max = 420.dp)
                 .align(Alignment.Center)
-                .background(Color.Black)
+                .background(OffPayCanvas)
                 .statusBarsPadding()
                 .navigationBarsPadding()
                 .verticalScroll(rememberScrollState())
@@ -142,7 +144,7 @@ fun LegacyHomeDashboard(
                                     text = "Payments Without Internet",
                                     fontSize = 15.sp,
                                     fontWeight = FontWeight.Normal,
-                                    color = Color.White.copy(alpha = 0.95f)
+                                    color = OffPayInk.copy(alpha = 0.95f)
                                 )
                             }
 
@@ -152,7 +154,7 @@ fun LegacyHomeDashboard(
                                     .padding(top = 8.dp, end = 8.dp)
                                     .size(36.dp)
                                     .clip(CircleShape)
-                                    .background(Color.White.copy(alpha = 0.22f))
+                                    .background(OffPayInk.copy(alpha = 0.22f))
                                     .clickable(
                                         indication = null,
                                         interactionSource = remember { MutableInteractionSource() }
@@ -164,7 +166,7 @@ fun LegacyHomeDashboard(
                                 Icon(
                                     imageVector = Icons.Outlined.Settings,
                                     contentDescription = "Settings",
-                                    tint = Color.White,
+                                    tint = OffPayInk,
                                     modifier = Modifier.size(24.dp)
                                 )
                             }
@@ -193,7 +195,7 @@ fun LegacyHomeDashboard(
                                     Text(
                                         text = "Connected Bank",
                                         fontSize = 12.sp,
-                                        color = Color.White.copy(alpha = 0.85f),
+                                        color = OffPayInk.copy(alpha = 0.85f),
                                         maxLines = 1
                                     )
                                     Spacer(modifier = Modifier.height(6.dp))
@@ -201,7 +203,7 @@ fun LegacyHomeDashboard(
                                         text = selectedBankName,
                                         fontSize = 18.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = Color.White,
+                                        color = OffPayInk,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis
                                     )
@@ -213,13 +215,13 @@ fun LegacyHomeDashboard(
                                     modifier = Modifier
                                         .size(48.dp)
                                         .clip(CircleShape)
-                                        .background(Color.White.copy(alpha = 0.22f)),
+                                        .background(OffPayInk.copy(alpha = 0.22f)),
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Icon(
                                         imageVector = Icons.Default.AccountBalanceWallet,
                                         contentDescription = "Wallet",
-                                        tint = Color.White,
+                                        tint = OffPayInk,
                                         modifier = Modifier.size(26.dp)
                                     )
                                 }
@@ -277,7 +279,7 @@ fun LegacyHomeDashboard(
                                     text = "Recent Payments",
                                     fontSize = 18.sp,
                                     fontWeight = FontWeight.SemiBold,
-                                    color = Color.White,
+                                    color = OffPayInk,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
                                 )
@@ -340,7 +342,7 @@ fun LegacyHomeDashboard(
                                     text = "Failed to load transactions",
                                     fontSize = 16.sp,
                                     fontWeight = FontWeight.SemiBold,
-                                    color = Color.White
+                                    color = OffPayInk
                                 )
                                 Spacer(modifier = Modifier.height(6.dp))
                                 Text(
@@ -387,7 +389,7 @@ fun LegacyHomeDashboard(
                                     text = "No transactions yet",
                                     fontSize = 16.sp,
                                     fontWeight = FontWeight.SemiBold,
-                                    color = Color.White
+                                    color = OffPayInk
                                 )
                                 Spacer(modifier = Modifier.height(6.dp))
                                 Text(

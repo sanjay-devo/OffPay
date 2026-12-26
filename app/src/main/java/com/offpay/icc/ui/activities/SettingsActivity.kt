@@ -3,6 +3,8 @@
 
 package com.offpay.icc.ui.activities
 
+import com.offpay.icc.ui.theme.OffPayCanvas
+import com.offpay.icc.ui.theme.OffPayInk
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -82,15 +84,15 @@ class SettingsActivity : ComponentActivity() {
 fun OffPaySettingsTheme(content: @Composable () -> Unit) {
     val accent = LocalOffPayAccentTheme.current
     MaterialTheme(
-        colorScheme = darkColorScheme(
+        colorScheme = lightColorScheme(
             primary = accent.primary,
             secondary = accent.accent,
             onPrimary = accent.onAccent,
             onSecondary = accent.onAccent,
-            background = Color.Black,
+            background = OffPayCanvas,
             surface = OffPayDarkGray,
-            onBackground = Color.White,
-            onSurface = Color.White
+            onBackground = OffPayInk,
+            onSurface = OffPayInk
         ),
         content = content
     )
@@ -118,7 +120,7 @@ fun SettingsScreen(
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.Black)
+            .background(OffPayCanvas)
             .statusBarsPadding()
             .navigationBarsPadding()
             .semantics { testTagsAsResourceId = true }

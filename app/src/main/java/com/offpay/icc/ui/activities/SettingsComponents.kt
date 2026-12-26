@@ -3,6 +3,7 @@
 
 package com.offpay.icc.ui.activities
 
+import com.offpay.icc.ui.theme.OffPayInk
 import android.Manifest
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -173,7 +174,7 @@ internal fun SettingsRow(
         Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(22.dp))
         Spacer(Modifier.width(16.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(title, color = if (destructive) OffPayStatusError else Color.White, fontSize = 16.sp)
+            Text(title, color = if (destructive) OffPayStatusError else OffPayInk, fontSize = 16.sp)
             Text(value, color = OffPayTextLightGray, fontSize = 13.sp, lineHeight = 18.sp)
         }
         if (onClick != null) {
@@ -203,7 +204,7 @@ internal fun PermissionRow(
         Icon(icon, null, tint = LocalOffPayAccentTheme.current.primary, modifier = Modifier.size(22.dp))
         Spacer(Modifier.width(16.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(title, color = Color.White, fontSize = 16.sp)
+            Text(title, color = OffPayInk, fontSize = 16.sp)
             Text(subtitle, color = OffPayTextLightGray, fontSize = 13.sp, lineHeight = 18.sp)
         }
         Spacer(Modifier.width(8.dp))
@@ -239,7 +240,7 @@ internal fun SettingsChoice(
             Spacer(Modifier.width(14.dp))
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(presentation.title, color = Color.White, fontSize = 16.sp)
+            Text(presentation.title, color = OffPayInk, fontSize = 16.sp)
             presentation.subtitle?.let { Text(it, color = OffPayTextLightGray, fontSize = 13.sp, lineHeight = 18.sp) }
         }
         Spacer(Modifier.width(12.dp))

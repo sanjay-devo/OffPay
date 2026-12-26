@@ -3,6 +3,7 @@
 
 package com.offpay.icc.ui.dialogs
 
+import com.offpay.icc.ui.theme.OffPayInk
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -98,7 +99,7 @@ private fun OnboardingDialogHeading(title: String, onDismiss: () -> Unit) {
         Text(
             text = title,
             modifier = Modifier.weight(1f).padding(top = 8.dp),
-            color = Color.White,
+            color = OffPayInk,
             fontSize = 24.sp,
             lineHeight = 29.sp,
             fontWeight = FontWeight.SemiBold

@@ -3,6 +3,7 @@
 
 package com.offpay.icc
 
+import com.offpay.icc.ui.theme.OffPayCanvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -34,7 +35,7 @@ internal fun OnboardingPage(
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.Black)
+            .background(OffPayCanvas)
             .statusBarsPadding()
             .navigationBarsPadding()
             .semantics { testTagsAsResourceId = true }
