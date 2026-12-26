@@ -55,7 +55,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.offpay.icc.PaymentActionButtons
+import com.offpay.icc.R
+import androidx.compose.ui.res.stringResource
 import com.offpay.icc.TransactionItem
 import com.offpay.icc.data.PaymentDetails
 import com.offpay.icc.ui.activities.SettingsActivity
@@ -100,7 +101,6 @@ fun LegacyHomeDashboard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 8.dp)
-                    .height(220.dp)
                     .shadow(
                         elevation = 8.dp,
                         shape = RoundedCornerShape(20.dp),
@@ -129,29 +129,32 @@ fun LegacyHomeDashboard(
                             .fillMaxWidth()
                             .padding(20.dp)
                     ) {
-                        Spacer(modifier = Modifier.height(8.dp))
-
                         Row(
                             modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
                             horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.Top
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Column(modifier = Modifier.weight(1f)) {
+                            Column(
+                                modifier = Modifier.weight(1f),
+                                horizontalAlignment = Alignment.Start
+                            ) {
                                 ClassicBlueWordmark()
-                                Spacer(modifier = Modifier.height(0.dp))
+                                Spacer(modifier = Modifier.height(6.dp))
                                 Text(
-                                    text = "Payments Without Internet",
-                                    fontSize = 15.sp,
-                                    fontWeight = FontWeight.Normal,
-                                    color = OffPayInk.copy(alpha = 0.95f)
+                                    text = stringResource(R.string.home_tagline),
+                                    fontSize = 14.sp,
+                                    lineHeight = 18.sp,
+                                    fontWeight = FontWeight.Medium,
+                                    letterSpacing = 0.2.sp,
+                                    color = OffPayInk.copy(alpha = 0.75f),
+                                    modifier = Modifier.padding(start = 2.dp)
                                 )
                             }
 
                             // Settings Button
                             Box(
                                 modifier = Modifier
-                                    .padding(top = 8.dp, end = 8.dp)
-                                    .size(36.dp)
+                                    .size(44.dp)
                                     .clip(CircleShape)
                                     .background(OffPayInk.copy(alpha = 0.22f))
                                     .clickable(
@@ -171,72 +174,17 @@ fun LegacyHomeDashboard(
                             }
                         }
 
-                        Spacer(modifier = Modifier.height(20.dp))
-
-                        // Bank Info Section
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(80.dp)
-                                .clip(RoundedCornerShape(16.dp))
-                                .background(LocalOffPayAccentTheme.current.headerGradientEnd)
-                                .padding(horizontal = 18.dp, vertical = 14.dp)
-                        ) {
-                            Row(
-                                modifier = Modifier.fillMaxSize(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Column(
-                                    modifier = Modifier.weight(1f),
-                                    verticalArrangement = Arrangement.Center
-                                ) {
-                                    Text(
-                                        text = "Connected Bank",
-                                        fontSize = 12.sp,
-                                        color = OffPayInk.copy(alpha = 0.85f),
-                                        maxLines = 1
-                                    )
-                                    Spacer(modifier = Modifier.height(6.dp))
-                                    Text(
-                                        text = selectedBankName,
-                                        fontSize = 18.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = OffPayInk,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                }
-
-                                Spacer(modifier = Modifier.width(12.dp))
-
-                                Box(
-                                    modifier = Modifier
-                                        .size(48.dp)
-                                        .clip(CircleShape)
-                                        .background(OffPayInk.copy(alpha = 0.22f)),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.AccountBalanceWallet,
-                                        contentDescription = "Wallet",
-                                        tint = OffPayInk,
-                                        modifier = Modifier.size(26.dp)
-                                    )
-                                }
-                            }
-                        }
                     }
                 }
             }
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            PaymentActionButtons(
-                onQRScanClick = onQRScanClick,
-                onPayContactClick = onPayContactClick,
-                isUpi123Ready = isUpi123Ready,
+            HomeQuickActions(
+                onScanClick = onQRScanClick,
+                onMobileClick = onPayContactClick,
                 isUssdReady = isUssdReady,
+                isUpi123Ready = isUpi123Ready,
                 isScanning = isScanning
             )
 

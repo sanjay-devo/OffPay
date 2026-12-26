@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="quick_title">Money transfers</string>
+    <string name="quick_scan">Scan &amp; Pay</string>
+    <string name="quick_mobile">To Mobile Number</string>
+    <string name="quick_bank">To Bank Account</string>
+    <string name="quick_balance">Check Balance</string>
+    <string name="quick_pin">Change UPI PIN</string>
+    <string name="quick_dial_failed">Could not open the *99# call</string>
+</resources>

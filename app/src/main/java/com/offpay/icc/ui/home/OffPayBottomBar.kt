@@ -46,7 +46,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.offpay.icc.R
 import com.offpay.icc.ui.theme.OffPayDisabledGray
-import com.offpay.icc.ui.theme.OffPayLeafGreen
+import com.offpay.icc.ui.theme.OffPayInk
+import com.offpay.icc.ui.theme.OffPayYellow
 
 enum class OffPayTab { Home, History }
 
@@ -55,7 +56,7 @@ private val ScanRaise = 34.dp
 
 /**
  * Bottom navigation: Home, a raised QR Pay button in the middle, and History.
- * Uses the OffPay palette: leaf green for the active tab and the scan button.
+ * Uses the OffPay yellow for the active tab pill and the scan button, with ink on yellow.
  */
 @Composable
 fun OffPayBottomBar(
@@ -72,7 +73,7 @@ fun OffPayBottomBar(
                 .padding(top = ScanRaise)
                 .fillMaxWidth()
                 .shadow(16.dp, RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp), clip = false,
-                    ambientColor = OffPayLeafGreen.copy(alpha = 0.12f), spotColor = OffPayLeafGreen.copy(alpha = 0.12f))
+                    ambientColor = OffPayInk.copy(alpha = 0.10f), spotColor = OffPayInk.copy(alpha = 0.10f))
                 .clip(RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp))
                 .background(Color.White)
                 .navigationBarsPadding()
@@ -128,19 +129,19 @@ private fun ScanButton(enabled: Boolean, onClick: () -> Unit, modifier: Modifier
         modifier
             .size(84.dp)
             .shadow(14.dp, RoundedCornerShape(28.dp), clip = false,
-                ambientColor = OffPayLeafGreen.copy(alpha = 0.35f), spotColor = OffPayLeafGreen.copy(alpha = 0.35f))
+                ambientColor = OffPayYellow.copy(alpha = 0.45f), spotColor = OffPayYellow.copy(alpha = 0.45f))
             .clip(RoundedCornerShape(28.dp))
-            .background(OffPayLeafGreen.copy(alpha = 0.18f))
+            .background(OffPayYellow.copy(alpha = 0.30f))
             .padding(6.dp)
             .clip(RoundedCornerShape(23.dp))
             .border(3.dp, Color.White, RoundedCornerShape(23.dp))
-            .background(if (enabled) OffPayLeafGreen else OffPayLeafGreen.copy(alpha = 0.6f))
+            .background(if (enabled) OffPayYellow else OffPayYellow.copy(alpha = 0.6f))
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .semantics { contentDescription = description }
             .testTag("nav-scan"),
         contentAlignment = Alignment.Center
     ) {
-        Icon(Icons.Outlined.QrCodeScanner, contentDescription = null, tint = Color.White, modifier = Modifier.size(34.dp))
+        Icon(Icons.Outlined.QrCodeScanner, contentDescription = null, tint = OffPayInk, modifier = Modifier.size(34.dp))
     }
 }
 
@@ -153,7 +154,7 @@ private fun BarTab(
     onClick: () -> Unit,
     modifier: Modifier
 ) {
-    val tint = if (active) OffPayLeafGreen else OffPayDisabledGray
+    val tint = if (active) OffPayInk else OffPayDisabledGray
     Column(
         modifier
             .fillMaxHeight()
@@ -168,8 +169,22 @@ private fun BarTab(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(30.dp))
+        Box(
+            Modifier
+                .clip(RoundedCornerShape(16.dp))
+                .background(if (active) OffPayYellow else Color.Transparent)
+                .padding(horizontal = 18.dp, vertical = 4.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(26.dp))
+        }
         Spacer(Modifier.height(6.dp))
-        Text(label, color = tint, fontSize = 13.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.6.sp)
+        Text(
+            label,
+            color = tint,
+            fontSize = 13.sp,
+            fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
+            letterSpacing = 0.6.sp
+        )
     }
 }
