@@ -25,9 +25,9 @@ class OffPayAccentThemeTest {
         assertNotEquals(palette.primary, palette.onAccent)
     }
 
-    @Test fun blueSelectionKeepsTheEstablishedPalette() {
+    @Test fun defaultSelectionUsesTheLeafGreenPalette() {
         assertEquals(BlueAccentTheme, accentThemeFor(false))
-        assertTrue(BlueAccentTheme.primary.blue > BlueAccentTheme.primary.red)
+        assertTrue(BlueAccentTheme.primary.green > BlueAccentTheme.primary.red)
         assertNotEquals(accentThemeFor(false).primary, accentThemeFor(true).primary)
     }
 
