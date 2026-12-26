@@ -42,8 +42,8 @@ android {
         // versionCode is monotonic and independent of versionName: builds with
         // code 4 exist on test hardware, and Android refuses downgrades, so
         // this only ever goes up even though the public name restarts at 1.0.0.
-        versionCode = 3
-        versionName = "1.0.2"
+        versionCode = 4
+        versionName = "1.0.3"
         val metricsUrl = providers.gradleProperty("installMetricsUrl").orElse("").get()
         require(metricsUrl.isEmpty() || metricsUrl.matches(Regex("https://[A-Za-z0-9./:_-]+"))) {
             "installMetricsUrl must be a public HTTPS endpoint, without a query or credentials"
