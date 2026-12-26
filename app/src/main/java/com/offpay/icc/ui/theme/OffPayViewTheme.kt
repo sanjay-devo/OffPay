@@ -88,7 +88,8 @@ object OffPayViewTheme {
         }
         root.findViewById<View>(R.id.instructionsBox)?.apply {
             backgroundTintList = ColorStateList.valueOf(palette.headerGradientEnd.toArgb())
-            foreground(this, palette.onAccent.toArgb())
+            // Yellow header fill needs dark ink, never white.
+            foreground(this, OffPayInk.toArgb())
         }
         root.findViewById<ProgressBar>(R.id.progressBar)?.apply {
             indeterminateTintList = ColorStateList.valueOf(palette.primary.toArgb())

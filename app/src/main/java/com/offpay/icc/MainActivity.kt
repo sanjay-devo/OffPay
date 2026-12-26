@@ -590,7 +590,7 @@ private fun TransactionItemOutcome(payment: PaymentDetails) {
         Icon(
             imageVector = if (payment.userConfirmed == true) Icons.Default.Check else Icons.Default.Close,
             contentDescription = if (payment.userConfirmed == true) "Confirmed by you" else "Not confirmed by you",
-            tint = LocalOffPayAccentTheme.current.headerGradientStart
+            tint = LocalOffPayAccentTheme.current.primary
         )
     } else if (payment.amountRecorded) {
         TransactionItemAmount(amount = payment.amount, status = payment.status)
@@ -605,7 +605,7 @@ private fun TransactionItemAmount(amount: Double, status: PaymentStatus) {
     // arrow: this row has no separate status chip (unlike transaction
     // history), so the icon is the only signal here.
     val failed = status == PaymentStatus.FAILED || status == PaymentStatus.CANCELLED
-    val tint = if (failed) OffPayStatusError else LocalOffPayAccentTheme.current.headerGradientStart
+    val tint = if (failed) OffPayStatusError else LocalOffPayAccentTheme.current.primary
 
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -616,7 +616,7 @@ private fun TransactionItemAmount(amount: Double, status: PaymentStatus) {
             text = stringResource(R.string.amount_rupees, CurrencyFormat.inr(amount)),
             fontSize = 16.sp,
             fontWeight = FontWeight.Bold,
-            color = LocalOffPayAccentTheme.current.headerGradientStart,
+            color = LocalOffPayAccentTheme.current.primary,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )

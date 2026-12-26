@@ -5,6 +5,7 @@ package com.offpay.icc.ui.activities
 
 import com.offpay.icc.ui.theme.OffPayCanvas
 import com.offpay.icc.ui.theme.OffPayInk
+import com.offpay.icc.ui.theme.OffPayLightGray
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -210,7 +211,7 @@ fun TransactionHistoryScreen(
                                 Icon(
                                     imageVector = Icons.Default.ArrowBack,
                                     contentDescription = stringResource(R.string.history_back),
-                                    tint = accent.onAccent,
+                                    tint = OffPayInk,
                                     modifier = Modifier.size(20.dp)
                                 )
                             }
@@ -222,7 +223,7 @@ fun TransactionHistoryScreen(
                             text = stringResource(R.string.history_title),
                             fontSize = 20.sp,
                             fontWeight = FontWeight.Bold,
-                            color = accent.onAccent,
+                            color = OffPayInk,
                             letterSpacing = 0.3.sp,
                             modifier = Modifier.weight(1f)
                         )
@@ -248,7 +249,7 @@ fun TransactionHistoryScreen(
                                     contentDescription = stringResource(
                                         if (showSearchBar) R.string.history_close_search else R.string.history_search
                                     ),
-                                    tint = accent.onAccent,
+                                    tint = OffPayInk,
                                     modifier = Modifier.size(20.dp)
                                 )
                             }
@@ -322,7 +323,7 @@ fun TransactionHistoryScreen(
                         ) {
                             CircularProgressIndicator(
                                 modifier = Modifier.size(32.dp),
-                                color = accent.headerGradientStart,
+                                color = accent.primary,
                                 strokeWidth = 3.dp
                             )
                         }
@@ -445,7 +446,7 @@ fun TransactionHistoryScreen(
                                         HorizontalDivider(
                                             modifier = Modifier.padding(start = 52.dp),
                                             thickness = 0.5.dp,
-                                            color = OffPayDarkGray
+                                            color = OffPayLightGray
                                         )
                                     }
                                 }

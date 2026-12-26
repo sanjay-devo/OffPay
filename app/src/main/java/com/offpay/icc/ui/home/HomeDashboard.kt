@@ -565,12 +565,12 @@ private fun RecentPayments(
                                             Icons.Default.Person,
                                             null,
                                             Modifier.size(17.dp),
-                                            tint = HomeColors.pearl
+                                            tint = HomeColors.historyAction
                                         )
                                     } else {
                                         Text(
                                             initials,
-                                            color = HomeColors.pearl,
+                                            color = HomeColors.historyAction,
                                             fontSize = 11.sp,
                                             fontWeight = FontWeight.Medium
                                         )

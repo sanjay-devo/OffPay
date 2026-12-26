@@ -270,7 +270,7 @@ fun LegacyHomeDashboard(
                                     imageVector = Icons.Default.History,
                                     contentDescription = "History",
                                     modifier = Modifier.size(20.dp),
-                                    tint = LocalOffPayAccentTheme.current.headerGradientStart
+                                    tint = LocalOffPayAccentTheme.current.primary
                                 )
                             }
                             Spacer(modifier = Modifier.width(12.dp))
@@ -317,7 +317,7 @@ fun LegacyHomeDashboard(
                             ) {
                                 CircularProgressIndicator(
                                     modifier = Modifier.size(32.dp),
-                                    color = LocalOffPayAccentTheme.current.headerGradientStart,
+                                    color = LocalOffPayAccentTheme.current.primary,
                                     strokeWidth = 3.dp
                                 )
                                 Spacer(modifier = Modifier.height(20.dp))
@@ -357,7 +357,7 @@ fun LegacyHomeDashboard(
                                         text = "Retry",
                                         fontSize = 14.sp,
                                         fontWeight = FontWeight.Medium,
-                                        color = LocalOffPayAccentTheme.current.headerGradientStart
+                                        color = LocalOffPayAccentTheme.current.primary
                                     )
                                 }
                             }

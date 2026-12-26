@@ -345,7 +345,7 @@ private fun DisclaimerSection(isAccepted: Boolean, onAcceptedChange: (Boolean) -
                 modifier = Modifier.size(24.dp).clearAndSetSemantics { },
                 colors = CheckboxDefaults.colors(
                     checkedColor = accent.primary,
-                    checkmarkColor = OffPayInk,
+                    checkmarkColor = accent.onAccent,
                     uncheckedColor = OffPayOnboardingOutline
                 )
             )
